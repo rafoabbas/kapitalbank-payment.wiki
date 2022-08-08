@@ -14,7 +14,7 @@ $requestFactory = new PaymentGatewayRequestFactory(
 ```
 
 
-***Set Certificates:***
+**Set Certificates:**
 ```
 $keyFile = __DIR__.'/certificates/your-private-key.pem';
 $keyPass = file_get_contents(__DIR__.'/certificates/your-private-key-pass.txt');
