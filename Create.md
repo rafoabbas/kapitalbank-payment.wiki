@@ -1,12 +1,4 @@
 ```
-
-<?php
-
-ini_set('display_errors', 1);
-error_reporting(E_ALL);
-
-require_once('vendor/autoload.php');
-
 use \Codio\PaymentGateway\PaymentGatewayRequestFactory;
 use \Codio\PaymentGateway\CurrencyCodes;
 use \Codio\PaymentGateway\OrderTypes;
@@ -19,13 +11,24 @@ $requestFactory = new PaymentGatewayRequestFactory(
     'https://your-site-address-here/samples/order_canceled.php',
     'EN'
 );
+```
+
+
+**Set Certificates:**
+```
 $keyFile = __DIR__.'/certificates/your-private-key.pem';
 $keyPass = file_get_contents(__DIR__.'/certificates/your-private-key-pass.txt');
 $certFile = __DIR__.'/certificates/cert-signed-by-payment-gateway-part.crt';
+
+
 $requestFactory
     ->setCertificate($certFile, $keyFile, $keyPass)
     ->disableSSLVerification() // for dev environment or if no need to validate SSL host
     ->setDebugFile(__DIR__.'/debug.log');
+```
+
+**Create Order:**
+```
 $orderRequest = $requestFactory->createOrderRequest(1, CurrencyCodes::USD, 'TEST PAYMENT $0.01', OrderTypes::PURCHASE);
 
 /**
